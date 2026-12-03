@@ -792,13 +792,186 @@ select.field-input {
   color: #0099d6;
 }
 
-/* Login page — light portal */
-.login-page-bg {
-  background-color: #f0f9ff;
+/* Login page — immersive glass design */
+.login-stage {
+  background-color: #020a14;
   background-image:
-    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0, 173, 239, 0.12), transparent),
-    linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+    radial-gradient(ellipse 70% 55% at 20% 40%, rgba(0, 120, 190, 0.35), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 90% 10%, rgba(0, 173, 239, 0.18), transparent 60%),
+    linear-gradient(180deg, #03111f 0%, #020a14 100%);
 }
+
+.login-aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.login-aurora-a {
+  width: 38rem;
+  height: 38rem;
+  left: -10rem;
+  top: -8rem;
+  background: radial-gradient(circle, #00adef, transparent 70%);
+  animation: aurora-drift 18s ease-in-out infinite alternate;
+}
+
+.login-aurora-b {
+  width: 32rem;
+  height: 32rem;
+  right: -8rem;
+  bottom: -10rem;
+  background: radial-gradient(circle, #fbbf24, transparent 70%);
+  opacity: 0.22;
+  animation: aurora-drift 22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes aurora-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(4rem, 3rem, 0) scale(1.15); }
+}
+
+.login-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(125, 212, 247, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 212, 247, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 40% 50%, #000 20%, transparent 75%);
+}
+
+.login-headline {
+  letter-spacing: -0.035em;
+  background: linear-gradient(120deg, #ffffff 20%, #7dd4f7 60%, #fde68a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.login-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+  animation: live-pulse 2s infinite;
+}
+
+@keyframes live-pulse {
+  70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+.login-lang .lang-toggle-btn { color: rgba(255, 255, 255, 0.6); }
+.login-lang.lang-toggle { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.15); }
+.login-lang .lang-toggle-btn-active { background: rgba(255, 255, 255, 0.95); color: #004d70; }
+
+/* Glass card with a glowing edge */
+.login-card-frame {
+  padding: 1px;
+  border-radius: 28px;
+  background: linear-gradient(140deg, rgba(125, 212, 247, 0.75), rgba(255, 255, 255, 0.08) 40%, rgba(251, 191, 36, 0.45));
+  box-shadow: 0 30px 90px -20px rgba(0, 173, 239, 0.5), 0 0 60px -10px rgba(0, 173, 239, 0.25);
+}
+
+.login-card {
+  border-radius: 27px;
+  padding: 2rem 1.75rem;
+  background: linear-gradient(160deg, rgba(10, 32, 52, 0.82), rgba(4, 16, 30, 0.88));
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+
+.login-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.glass-input {
+  width: 100%;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.85rem 1rem 0.85rem 2.875rem;
+  font-size: 0.9375rem;
+  color: #fff;
+  outline: none;
+  transition: border-color 200ms, box-shadow 200ms, background 200ms;
+}
+
+.glass-input::placeholder { color: rgba(255, 255, 255, 0.35); }
+.glass-input:hover { background: rgba(255, 255, 255, 0.09); }
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #38c8ff;
+  box-shadow: 0 0 0 4px rgba(56, 200, 255, 0.18);
+}
+
+.glass-input:-webkit-autofill,
+.glass-input:-webkit-autofill:hover,
+.glass-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #0b2438 inset;
+  -webkit-text-fill-color: #fff;
+}
+
+.login-stage .login-input-icon { color: rgba(255, 255, 255, 0.4); }
+.login-stage .login-input-group:focus-within .login-input-icon { color: #38c8ff; }
+
+.login-submit {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 0.95rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(120deg, #00adef 0%, #0077c8 100%);
+  box-shadow: 0 10px 30px -8px rgba(0, 173, 239, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 160ms ease, box-shadow 200ms ease;
+}
+
+.login-submit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+
+.login-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 36px -8px rgba(0, 173, 239, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.login-submit:hover:not(:disabled)::after {
+  transform: translateX(120%);
+  transition: transform 700ms ease;
+}
+
+.login-submit:disabled { cursor: not-allowed; opacity: 0.6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .login-aurora, .login-live-dot { animation: none; }
+}
+
+.case-universe {
+  background-color: #003a55;
+  background-image:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(0, 173, 239, 0.4), transparent 65%),
+    linear-gradient(160deg, #004d70 0%, #002b40 100%);
+}
+
 
 .modal-enter {
   animation: pop-in 400ms cubic-bezier(0.16, 1, 0.3, 1);

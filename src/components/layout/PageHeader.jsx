@@ -9,6 +9,13 @@ const pageKeys = {
   settings: "page.settings",
 }
 
+const subtitleKeys = {
+  dashboard: "page.homeHint",
+  cases: "page.casesHint",
+  archived: "page.archivedHint",
+  settings: "page.settingsHint",
+}
+
 export default function PageHeader({
   page,
   onOpenMenu,
@@ -29,9 +36,14 @@ export default function PageHeader({
         >
           <Menu className="h-5 w-5" />
         </button>
-        <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-          {t(pageKeys[page] || pageKeys.dashboard)}
-        </h1>
+        <div className="min-w-0">
+          <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            {t(pageKeys[page] || pageKeys.dashboard)}
+          </h1>
+          <p className="mt-0.5 text-sm text-slate-500">
+            {t(subtitleKeys[page] || subtitleKeys.dashboard)}
+          </p>
+        </div>
       </div>
 
       <div className="flex w-full shrink-0 flex-wrap items-center gap-2 sm:w-auto sm:justify-end">

@@ -174,14 +174,16 @@ export default function CaseFormModal({
               <label className="field-label">
                 {t("filters.docket")}
                 <input value={form.caseNumber} onChange={(event) => update("caseNumber", event.target.value)} className="field-input" />
+                <span className="mt-1 block text-xs font-normal text-navy-500">{t("form.docketHint")}</span>
               </label>
               <label className="field-label">
                 {t("filters.status")}
                 <select value={form.status} onChange={(event) => update("status", event.target.value)} className="field-input">
                   {STATUS_OPTIONS.filter((s) => s !== "Archived").map((status) => (
-                    <option key={status} value={status}>{status}</option>
+                    <option key={status} value={status}>{t(`status.${status}`)}</option>
                   ))}
                 </select>
+                <span className="mt-1 block text-xs font-normal text-navy-500">{t("form.statusHint")}</span>
               </label>
             </div>
             <div className="field-hearing-block">

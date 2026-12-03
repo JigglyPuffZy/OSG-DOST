@@ -100,7 +100,9 @@ function AppShell({ authUser, useRemote, onLogout }) {
   const [actionError, setActionError] = useState("")
   const [filters, setFilters] = useState(() => savedUi.current?.filters || emptyFilters)
   const [page, setPage] = useState(() => {
-    if (savedUi.current?.page) return savedUi.current.page
+    const savedPage = savedUi.current?.page
+    // "deleted" was removed (delete is permanent); older sessions may still remember it.
+    if (savedPage && savedPage !== "deleted") return savedPage
     const start = useRemote ? defaultSettings.startPage : loadSettings().startPage || "dashboard"
     return start === "reports" ? "dashboard" : start
   })
@@ -238,9 +240,6 @@ function AppShell({ authUser, useRemote, onLogout }) {
   const pageCases = useMemo(() => {
     if (page === "archived") {
       return cases.filter((item) => normalizeStatus(item.status) === "Archived")
-    }
-    if (page === "deleted") {
-      return []
     }
     if (page === "cases") {
       return cases.filter((item) => normalizeStatus(item.status) !== "Archived")
@@ -555,8 +554,7 @@ function AppShell({ authUser, useRemote, onLogout }) {
 
   const showCasesPage = page === "cases"
   const showArchivedPage = page === "archived"
-  const showDeletedPage = page === "deleted"
-  const showDocketPage = showCasesPage || showArchivedPage || showDeletedPage
+  const showDocketPage = showCasesPage || showArchivedPage
 
   if (!hasHydrated && dataLoading) {
     return <LoadingScreen message={t("app.loadingCases")} />
@@ -615,7 +613,7 @@ function AppShell({ authUser, useRemote, onLogout }) {
             page={page}
             onOpenMenu={() => setMobileSidebar(true)}
             onAdd={openAdd}
-            showAdd={page === "cases"}
+            showAdd={page === "cases" || page === "dashboard"}
           >
             {showDocketPage && (
               <button

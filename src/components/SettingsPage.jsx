@@ -196,7 +196,8 @@ export default function SettingsPage({
               </Button>
               <input ref={restoreRef} type="file" accept="application/json,.json" className="hidden" onChange={handleRestoreFile} />
             </div>
-            {restoreError ? <p className="text-sm text-red-600">{restoreError}</p> : null}
+            <p className="settings-data-note">{t("settings.restoreHint")}</p>
+            {restoreError ?<p className="text-sm text-red-600">{restoreError}</p> : null}
           </div>
         </SettingsCard>
       </div>

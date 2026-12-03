@@ -1,4 +1,5 @@
 import SummaryCards from "./SummaryCards"
+import CaseUniverse from "./CaseUniverse"
 import DashboardRecentTable from "./DashboardRecentTable"
 import CaseCardList from "./CaseCardList"
 import EmptyState from "./EmptyState"
@@ -25,6 +26,8 @@ export default function DashboardPage({
   return (
     <div className="space-y-6 animate-fade-in">
       <SummaryCards stats={stats} onSelect={onCardSelect} />
+
+      <CaseUniverse cases={cases} onView={onView} />
 
       <HearingAlerts
         cases={cases}
