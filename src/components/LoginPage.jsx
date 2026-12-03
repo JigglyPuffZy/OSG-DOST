@@ -127,7 +127,7 @@ export default function LoginPage({ onLocalLogin }) {
                 <span className="login-live-dot" />
                 {t("login.badge")}
               </span>
-              <h1 className="login-headline mt-4 font-heading text-[2.1rem] font-extrabold leading-[1.05] sm:text-5xl lg:text-[3.4rem]">
+              <h1 className="login-headline mt-4 font-heading text-[2.1rem] font-extrabold sm:text-5xl lg:text-[3.4rem]">
                 {t("login.headline")}
               </h1>
               <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/65">{t("login.subheadline")}</p>

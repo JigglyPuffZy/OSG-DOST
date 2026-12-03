@@ -845,8 +845,11 @@ select.field-input {
 }
 
 .login-headline {
+  line-height: 1.15;
+  padding-block: 0.08em;
+  padding-inline-end: 0.06em;
   letter-spacing: -0.035em;
-  background: linear-gradient(120deg, #ffffff 20%, #7dd4f7 60%, #fde68a 100%);
+  background: linear-gradient(120deg, #ffffff 35%, #d9eff8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
